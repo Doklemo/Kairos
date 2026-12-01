@@ -1,0 +1,12 @@
+.taste-skill/
+outputs/
+assets/moments/
+!assets/moments/
+assets/moments/*
+!assets/moments/moments.js
+!assets/moments/lib.js
+!assets/moments/picture-develops/
+assets/moments/picture-develops/demo*.html
+assets/motion/*
+!assets/motion/motion.css
+assets/system.js
