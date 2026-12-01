@@ -32,7 +32,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
     <div class="nav-links" id="navigation">
       <a href="#care">Our care</a>
-      <a href="#approach">Our approach</a>
+      <a href="#gallery">A day at Kairos</a>
       <a href="#questions">FAQs</a>
       <a href="#visit">Visit us</a>
       <a class="button button--dark" href="https://wa.link/jo19vi">Request a visit</a>
@@ -79,17 +79,58 @@
   <section class="everyday" id="everyday" aria-labelledby="everyday-title">
     <div class="wrap everyday-inner">
       <div>
-        <h2 id="everyday-title">The little things that make a day</h2>
+        <h2 id="everyday-title">Room to play. Care to grow.</h2>
         <svg class="everyday-trail" viewBox="0 0 220 70" aria-hidden="true">
           <path d="M8 48c22-27 45-28 64-9 22 21 44 21 62 0 19-21 39-26 77-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
           <circle cx="205" cy="48" r="5" fill="currentColor"/>
         </svg>
       </div>
-      <dl class="day-list">
-        <div><dt>Time to play</dt><dd>Making, exploring and trying things for themselves.</dd></div>
-        <div><dt>Care that follows the child</dt><dd>Caregivers respond to what each child needs as they play and learn.</dd></div>
-        <div><dt>Parents in the loop</dt><dd>Open communication helps families and caregivers support each child together.</dd></div>
+      <dl class="day-list" data-motion-scene>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 3 6 6 .9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.9 9 9Z"/></svg>Time to play</dt><dd>Making, exploring and trying things for themselves.</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.6a4.9 4.9 0 0 0-7 0L12 7.1l-1.5-1.5a4.9 4.9 0 1 0-7 7L12 21l8.5-8.4a4.9 4.9 0 0 0 0-7Z"/></svg>Care that follows the child</dt><dd>Caregivers respond to what each child needs as they play and learn.</dd></div>
+        <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H3v12h5l4 4v-4h9V5ZM7 9h10M7 13h7"/></svg>Parents in the loop</dt><dd>Open communication helps families and caregivers support each child together.</dd></div>
       </dl>
+    </div>
+  </section>
+  <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-heading">
+      <h2 id="gallery-title">A day in little moments</h2>
+      <p>From a good story to a splash of colour, see what learning through play can look like.</p>
+    </div>
+    <div class="gallery-grid" data-motion-scene>
+      <a class="gallery-tile" href="assets/kairos-stories.jpg">
+        <img src="assets/kairos-stories.jpg" alt="A caregiver reads a picture book with children on a rug" loading="lazy">
+        <span class="gallery-label">Story time<span class="gallery-plus" aria-hidden="true">+</span></span>
+      </a>
+      <a class="gallery-tile" href="assets/kairos-outdoors.jpg">
+        <img src="assets/kairos-outdoors.jpg" alt="Children playing with bubbles in a garden" loading="lazy">
+        <span class="gallery-label">Outdoor play<span class="gallery-plus" aria-hidden="true">+</span></span>
+      </a>
+      <a class="gallery-tile" href="assets/kairos-afterschool.jpg">
+        <img src="assets/kairos-afterschool.jpg" alt="Two children making colourful paper crafts" loading="lazy">
+        <span class="gallery-label">Making things<span class="gallery-plus" aria-hidden="true">+</span></span>
+      </a>
+    </div>
+    <dialog class="photo-dialog" aria-labelledby="photo-title">
+      <div class="photo-toolbar">
+        <h3 id="photo-title">Gallery photo</h3>
+        <form method="dialog"><button class="button button--dark" autofocus>Close</button></form>
+      </div>
+      <img class="photo-full" alt="">
+      <div class="photo-controls">
+        <button class="button button--dark" type="button" data-photo-step="-1">Previous</button>
+        <output class="photo-count" aria-live="polite"></output>
+        <button class="button button--dark" type="button" data-photo-step="1">Next</button>
+      </div>
+    </dialog>
+  </section>
+  <section class="families" aria-labelledby="families-title">
+    <div class="wrap families-inner">
+      <h2 id="families-title">Care is a team effort</h2>
+      <div>
+        <p>Tell us what helps your child settle in, what they love to do and what they need from their day. We’ll talk through care options with you.</p>
+        <a class="button button--dark" href="https://neccsi.org/centers/kairos-childcare-services">See our directory listing</a>
+      </div>
     </div>
   </section>
   <section class="first-visit wrap" aria-labelledby="first-visit-title">

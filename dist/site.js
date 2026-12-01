@@ -21,14 +21,60 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-
-const blocks = document.querySelector('.approach-art');
-if (blocks && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const entrance = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      blocks.classList.add('has-arrived');
-      entrance.disconnect();
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const scenes = document.querySelectorAll('.approach-art, [data-motion-scene]');
+if ('IntersectionObserver' in window && !motion.matches) {
+  const entrance = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('has-arrived');
+      entrance.unobserve(entry.target);
     }
-  }, { threshold: 0.35 });
-  entrance.observe(blocks);
+  }, { threshold: 0.25 });
+  scenes.forEach((scene) => entrance.observe(scene));
+}
+
+const photos = [...document.querySelectorAll('.gallery-tile')];
+const dialog = document.querySelector('.photo-dialog');
+if (dialog && typeof dialog.showModal === 'function') {
+  const fullPhoto = dialog.querySelector('.photo-full');
+  const title = dialog.querySelector('#photo-title');
+  const count = dialog.querySelector('.photo-count');
+  let current = 0;
+  let opener;
+  let photoTransition;
+
+  function showPhoto(index, animate = false) {
+    current = (index + photos.length) % photos.length;
+    const tile = photos[current];
+    fullPhoto.src = tile.href;
+    fullPhoto.alt = tile.querySelector('img').alt;
+    title.textContent = tile.querySelector('.gallery-label').firstChild.textContent.trim();
+    count.textContent = `${current + 1} / ${photos.length}`;
+    photoTransition?.cancel();
+    if (animate && !motion.matches) {
+      photoTransition = fullPhoto.animate([{ opacity: .45, scale: .985 }, { opacity: 1, scale: 1 }], {
+        duration: 220, easing: 'cubic-bezier(.23, 1, .32, 1)'
+      });
+    }
+  }
+
+  photos.forEach((tile, index) => tile.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = tile;
+    dialog.toggleAttribute('data-pointer-open', event.detail > 0);
+    showPhoto(index);
+    dialog.showModal();
+  }));
+  dialog.querySelectorAll('[data-photo-step]').forEach((button) => button.addEventListener('click', (event) => {
+    showPhoto(current + Number(button.dataset.photoStep), event.detail > 0);
+  }));
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 }

@@ -152,3 +152,51 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
   .menu-toggle[aria-expanded="true"] + .nav-links[data-pointer-open] { transform-origin: top right; animation: menu-arrive 180ms var(--ease) both; }
   @keyframes menu-arrive { from { opacity: .6; transform: translateY(-5px) scale(.97); } to { opacity: 1; transform: none; } }
 }
+
+.gallery { padding-block: clamp(56px, 8vw, 112px); }
+.gallery-heading { margin: 0 auto clamp(25px, 4vw, 46px); max-width: 780px; text-align: center; }
+.gallery-heading p, .families p { margin-top: 16px; font-size: clamp(1.05rem, 2vw, 1.22rem); }
+.gallery-grid { display: grid; grid-template-columns: 1.3fr .7fr; grid-template-rows: repeat(2, clamp(145px, 17vw, 235px)); gap: 14px; }
+.gallery-tile { position: relative; overflow: hidden; border-radius: 20px; isolation: isolate; background: var(--mint); }
+.gallery-tile:first-child { grid-row: span 2; }
+.gallery-tile img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-label { position: absolute; inset: auto 12px 12px; display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 6px 8px 6px 14px; border-radius: 100px; background: var(--white); color: var(--ink); font-weight: 900; }
+.gallery-plus { display: grid; place-items: center; flex: 0 0 32px; height: 32px; background: var(--yellow); border-radius: 50%; font-size: 1.3rem; }
+.families { background: var(--mint); padding-block: clamp(48px, 7vw, 92px); }
+.families-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px, 8vw, 110px); }
+.families p { margin: 0 0 20px; max-width: 44ch; }
+.photo-dialog { width: min(800px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: clamp(12px, 3vw, 24px); border: 0; border-radius: 24px; color: var(--ink); background: var(--paper); }
+.photo-dialog::backdrop { background: #102e27cc; }
+.photo-toolbar, .photo-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.photo-toolbar { margin-bottom: 12px; }
+.photo-controls { margin-top: 12px; }
+.photo-full { width: 100%; max-height: 65dvh; object-fit: contain; border-radius: 14px; background: var(--mint); }
+.photo-count { font-weight: 900; white-space: nowrap; }
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: clamp(210px, 67vw, 340px) clamp(152px, 46vw, 235px); gap: 10px; }
+  .gallery-tile:first-child { grid-row: auto; grid-column: span 2; }
+  .gallery-label { inset: auto 6px 6px; padding: 4px 5px 4px 9px; font-size: .86rem; }
+  .gallery-plus { flex-basis: 25px; height: 25px; }
+  .families-inner { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] .sun { animation: sun-wave 950ms var(--ease) 160ms both; }
+  @keyframes sun-wave { 0% { transform: rotate(-32deg) scale(.91); } 55% { transform: rotate(12deg) scale(1.08); } 100% { transform: rotate(-12deg); } }
+  [data-motion-scene].has-arrived > * { animation: scene-arrive 640ms var(--ease) both; }
+  [data-motion-scene].has-arrived > :nth-child(2) { animation-delay: 65ms; }
+  [data-motion-scene].has-arrived > :nth-child(3) { animation-delay: 145ms; }
+  @keyframes scene-arrive { from { opacity: .45; translate: 0 18px; } to { opacity: 1; translate: none; } }
+  .gallery-tile, .gallery-tile img, .gallery-plus { transition: transform 200ms var(--ease); }
+  .gallery-tile:active { transform: scale(.97); }
+  .photo-dialog[open][data-pointer-open] { animation: photo-open 240ms var(--ease) both; }
+  @keyframes photo-open { from { opacity: .4; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gallery-tile:hover img { transform: scale(1.045); }
+  .gallery-tile:hover .gallery-plus { transform: rotate(90deg); }
+}
+.day-list dt { display: flex; align-items: center; gap: 12px; }
+.day-list dt svg { flex: 0 0 36px; height: 36px; padding: 8px; border-radius: 12px; color: var(--ink); background: var(--yellow); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.day-list > div:nth-child(2) svg { background: var(--coral); }
+.day-list > div:nth-child(3) svg { background: var(--mint); }
+.day-list dd { margin-left: 48px; }
