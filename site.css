@@ -97,3 +97,8 @@ main > section.hero > .hero-copy.wrap { height: auto; grid-template-rows: auto; 
   main > section.care { min-height: 100svh; }
   footer.footer.closing { min-height: auto; }
 }
+main > section.hero > .hero-copy.wrap:not(.grid) { display: grid; }
+@media (max-width: 600px) {
+  main > section.hero:has(> .wrap) { min-height: calc(100svh - 64px); }
+  main > section#care { min-height: 100svh; }
+}
