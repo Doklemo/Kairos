@@ -47,7 +47,7 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
 .sun, .spark { position: absolute; width: clamp(48px, 8vw, 90px); pointer-events: none; }
 .sun { color: #ae591f; left: 8%; top: 14%; transform: rotate(-12deg); }
 .spark { color: #278664; right: 8%; bottom: 13%; transform: rotate(14deg); }
-.care { padding-block: clamp(58px, 8vw, 110px); background: #e4f2dc; }
+.care { padding-block: clamp(58px, 8vw, 110px); background: var(--paper); }
 .care h2 { margin-bottom: clamp(28px, 5vw, 52px); }
 .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .care-card { padding: 8px; overflow: hidden; border-radius: 22px; }
