@@ -104,7 +104,7 @@ if (intro && typeof intro.showModal === 'function' && !motion.matches && !locati
     if (!intro.open || intro.classList.contains('is-opening')) return;
     intro.classList.add('is-opening');
     revealHero();
-    closeTimer = setTimeout(finishIntro, 1150);
+    closeTimer = setTimeout(finishIntro, 2500);
   }
 
   skip.addEventListener('click', finishIntro);
@@ -126,7 +126,7 @@ if (intro && typeof intro.showModal === 'function' && !motion.matches && !locati
   meadow.decode().then(() => {
     if (!intro.open) return;
     clearTimeout(startTimer);
-    startTimer = setTimeout(openDoors, 650);
+    startTimer = setTimeout(openDoors, 950);
   }, finishIntro);
 } else if (!location.hash) {
   revealHero();

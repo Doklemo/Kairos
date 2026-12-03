@@ -279,6 +279,8 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
 }
 
 .meadow-intro {
+  perspective: max(720px, 135vw);
+  perspective-origin: center 48%;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -297,7 +299,8 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
   inset-block: 0;
   width: 50%;
   overflow: hidden;
-  transition: transform 1050ms cubic-bezier(.77, 0, .175, 1);
+  backface-visibility: hidden;
+  transition: transform 2300ms cubic-bezier(.48, .05, .20, 1);
 }
 .meadow-door::before {
   content: "";
@@ -308,8 +311,25 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
 }
 .meadow-door--left, .meadow-door--left::before { left: 0; }
 .meadow-door--right, .meadow-door--right::before { right: 0; }
-.meadow-intro.is-opening .meadow-door--left { transform: translateX(-101%); }
-.meadow-intro.is-opening .meadow-door--right { transform: translateX(101%); }
+.meadow-door--left { transform-origin: left center; }
+.meadow-door--right { transform-origin: right center; }
+.meadow-door::after {
+  content: "";
+  position: absolute;
+  top: 56%;
+  width: clamp(10px, 1.3vw, 18px);
+  aspect-ratio: 1;
+  border: 2px solid #fff0ad;
+  border-radius: 50%;
+  background: #ddb353;
+  box-shadow: 1px 3px 6px #14382c80;
+}
+.meadow-door--left::after { right: clamp(10px, 1.5vw, 22px); }
+.meadow-door--right::after { left: clamp(10px, 1.5vw, 22px); }
+.meadow-door--left { box-shadow: inset -1px 0 #1d403b5c; }
+.meadow-door--right { box-shadow: inset 1px 0 #fff6c55c; }
+.meadow-intro.is-opening .meadow-door--left { transform: rotateY(-100deg); }
+.meadow-intro.is-opening .meadow-door--right { transform: rotateY(100deg); }
 .meadow-skip {
   position: absolute;
   right: max(20px, env(safe-area-inset-right));
@@ -317,16 +337,16 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
   background: var(--ink);
   color: var(--white);
 }
-.meadow-intro.is-opening .meadow-skip { opacity: 0; pointer-events: none; }
+
 html:has(.meadow-intro[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-enter].hero-arriving .hero-copy { animation: hero-copy-in 1250ms var(--ease) 180ms both; }
+  [data-enter].hero-arriving .hero-copy { animation: hero-copy-in 1850ms ease-out 550ms both; }
   [data-enter].hero-arriving :is(.hero-photo, .hero-side) {
-    animation: hero-rise 1150ms var(--ease) var(--rise-delay, 330ms) both;
+    animation: hero-rise 1750ms cubic-bezier(.25, .65, .3, 1) var(--rise-delay, 730ms) both;
   }
-  .hero-side--left { --rise-delay: 440ms; }
-  .hero-side--right { --rise-delay: 520ms; }
+  .hero-side--left { --rise-delay: 865ms; }
+  .hero-side--right { --rise-delay: 1000ms; }
   @keyframes hero-copy-in {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
