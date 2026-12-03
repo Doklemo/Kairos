@@ -17,17 +17,16 @@
 <link rel="icon" href="assets/kairos-favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/kairos-meadow.jpg" media="(prefers-reduced-motion: no-preference)">
 <link rel="preload" as="image" href="assets/kairos-footer-children-small.png" fetchpriority="low">
-<link rel="stylesheet" href="site.css?v=care-illustrations">
+<link rel="stylesheet" href="site.css?v=mobile-menu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<script type="module" src="site.js?v=swing"></script>
+<script type="module" src="site.js?v=mobile-menu"></script>
 </head>
 <body>
 <dialog class="meadow-intro" aria-label="Welcome to Kairos">
   <div class="meadow-door meadow-door--left" aria-hidden="true"></div>
   <div class="meadow-door meadow-door--right" aria-hidden="true"></div>
-  <button class="button meadow-skip" type="button" autofocus>Skip intro</button>
 </dialog>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -36,7 +35,10 @@
       <img src="assets/kairos-monogram.svg" alt="" width="42" height="42">
       <span>Kairos<small>Childcare Services</small></span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu" hidden>
+      <svg class="menu-open-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg class="menu-close-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
     <div class="nav-links" id="navigation">
       <a href="#care">Our care</a>
       <a href="#gallery">A day at Kairos</a>

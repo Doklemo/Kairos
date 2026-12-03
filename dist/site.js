@@ -88,7 +88,6 @@ function revealHero() {
 
 if (intro && typeof intro.showModal === 'function' && !motion.matches && !location.hash) {
   const doors = intro.querySelector('.meadow-door--right');
-  const skip = intro.querySelector('.meadow-skip');
   const meadow = new Image();
   let startTimer;
   let closeTimer;
@@ -107,7 +106,6 @@ if (intro && typeof intro.showModal === 'function' && !motion.matches && !locati
     closeTimer = setTimeout(finishIntro, 2500);
   }
 
-  skip.addEventListener('click', finishIntro);
   intro.addEventListener('cancel', (event) => {
     event.preventDefault();
     finishIntro();

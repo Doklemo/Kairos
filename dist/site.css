@@ -233,7 +233,10 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
 .site-header, .hero { background: #0d5a46; color: var(--white); }
 .site-header .navigation { background: transparent; border-color: transparent; padding-inline: 0; }
 .site-header .nav-links .button { background: var(--coral); color: var(--ink); }
-.site-header .menu-toggle { background: #fff2; }
+.site-header .menu-toggle { background: #fff2; padding: 0; width: 48px; }
+.menu-toggle .menu-close-icon,
+.menu-toggle[aria-expanded="true"] .menu-open-icon { display: none; }
+.menu-toggle[aria-expanded="true"] .menu-close-icon { display: block; }
 .site-header :focus-visible, .hero :focus-visible { outline-color: var(--yellow); }
 .hero { position: relative; overflow: clip; isolation: isolate; padding-block: clamp(42px, 6vw, 86px) 0; }
 .hero-copy { z-index: 2; }
@@ -325,14 +328,6 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
 .meadow-door--right { box-shadow: inset 1px 0 #fff6c55c; }
 .meadow-intro.is-opening .meadow-door--left { transform: rotateY(-100deg); }
 .meadow-intro.is-opening .meadow-door--right { transform: rotateY(100deg); }
-.meadow-skip {
-  position: absolute;
-  right: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
-  background: var(--ink);
-  color: var(--white);
-}
-
 html:has(.meadow-intro[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
