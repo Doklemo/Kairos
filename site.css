@@ -185,8 +185,6 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
 .highlight h3 { font-size: clamp(1.3rem, 2.4vw, 2rem); }
 .highlight p { margin: 10px auto 0; max-width: 28ch; }
 .care-stamp { display: grid; place-items: center; width: 68px; aspect-ratio: 1; border-radius: 43% 57% 44% 56%; margin: 0 auto 18px; }
-.care-stamp--sun { background: var(--yellow); }
-.care-stamp--mint { background: var(--mint); }
 .care-stamp--heart { position: absolute; right: 10px; bottom: -12px; margin: 0; background: var(--green); color: var(--yellow); border: 4px solid #fff1b9; }
 .care-postcard { position: relative; margin: 0 auto 26px; isolation: isolate; max-width: 385px; }
 .care-postcard::before { content: ""; position: absolute; inset: 8px 12px 5px; z-index: -1; border-radius: 24px; background: var(--coral); transform: rotate(7deg); }
@@ -390,4 +388,16 @@ html:has(.meadow-intro[open]) { overflow: hidden; }
 .footer-base { border-top: 1px solid #fff4; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 @media (max-width: 760px) {
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 15px; }
+}
+
+.care-illustration {
+  width: clamp(112px, 16vw, 192px);
+  aspect-ratio: 660 / 660;
+  margin: 0 auto 14px;
+  background: url("assets/kairos-care-illustrations.png") left center / 200% 100% no-repeat;
+}
+.care-illustration--families { background-position: right center; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .care-illustration { transition: transform 180ms var(--ease); }
+  .highlight:hover .care-illustration { transform: translateY(-4px); }
 }
