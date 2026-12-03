@@ -78,3 +78,56 @@ if (dialog && typeof dialog.showModal === 'function') {
   });
   dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 }
+
+const intro = document.querySelector('.meadow-intro');
+const hero = document.querySelector('.hero[data-enter]');
+
+function revealHero() {
+  hero?.classList.add('hero-arriving');
+}
+
+if (intro && typeof intro.showModal === 'function' && !motion.matches && !location.hash) {
+  const doors = intro.querySelector('.meadow-door--right');
+  const skip = intro.querySelector('.meadow-skip');
+  const meadow = new Image();
+  let startTimer;
+  let closeTimer;
+
+  function finishIntro() {
+    clearTimeout(startTimer);
+    clearTimeout(closeTimer);
+    if (intro.open) intro.close();
+    revealHero();
+  }
+
+  function openDoors() {
+    if (!intro.open || intro.classList.contains('is-opening')) return;
+    intro.classList.add('is-opening');
+    revealHero();
+    closeTimer = setTimeout(finishIntro, 1150);
+  }
+
+  skip.addEventListener('click', finishIntro);
+  intro.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    finishIntro();
+  });
+  motion.addEventListener('change', (event) => {
+    if (event.matches && intro.open) finishIntro();
+  });
+  doors.addEventListener('transitionend', (event) => {
+    if (event.propertyName === 'transform') finishIntro();
+  });
+
+  // An unavailable or slow illustration should never trap visitors at the entrance.
+  meadow.src = 'assets/kairos-meadow.jpg';
+  intro.showModal();
+  startTimer = setTimeout(finishIntro, 1200);
+  meadow.decode().then(() => {
+    if (!intro.open) return;
+    clearTimeout(startTimer);
+    startTimer = setTimeout(openDoors, 650);
+  }, finishIntro);
+} else if (!location.hash) {
+  revealHero();
+}
