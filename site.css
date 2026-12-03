@@ -374,7 +374,7 @@ html:has(.meadow-intro[open]) { overflow: hidden; }
   width: clamp(38px, 10.5cqw, 124px);
   aspect-ratio: 1;
   pointer-events: none;
-  background: url("assets/kairos-footer-children.png") no-repeat;
+  background: url("assets/kairos-footer-children-small.png") no-repeat;
   background-size: 200% 200%;
 }
 .footer-child--wave { left: -2%; bottom: -13%; background-position: left top; }
