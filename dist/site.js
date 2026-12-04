@@ -129,3 +129,17 @@ if (intro && typeof intro.showModal === 'function' && !motion.matches && !locati
 } else if (!location.hash) {
   revealHero();
 }
+
+const playArt = document.querySelector('.approach-art');
+const replayPlay = document.querySelector('.play-replay');
+if (playArt && replayPlay && typeof playArt.getAnimations === 'function') {
+  replayPlay.hidden = false;
+  replayPlay.addEventListener('click', () => {
+    if (motion.matches) return;
+    playArt.classList.add('has-arrived');
+    for (const animation of playArt.getAnimations({ subtree: true })) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  });
+}

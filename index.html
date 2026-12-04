@@ -45,11 +45,11 @@
 <link rel="icon" href="assets/kairos-favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/kairos-meadow.jpg" media="(prefers-reduced-motion: no-preference)">
 <link rel="preload" as="image" href="assets/kairos-footer-children-small.png" fetchpriority="low">
-<link rel="stylesheet" href="site.css?v=mobile-menu">
+<link rel="stylesheet" href="site.css?v=play-scene">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<script type="module" src="site.js?v=mobile-menu"></script>
+<script type="module" src="site.js?v=play-scene"></script>
 </head>
 <body>
 <dialog class="meadow-intro" aria-label="Welcome to Kairos">
@@ -123,12 +123,15 @@
     </div>
   </section>
   <section class="approach wrap" id="approach" aria-labelledby="approach-title">
-    <div class="approach-art" aria-hidden="true">
-      <span class="block block--sun"></span><span class="block block--bridge"></span><span class="block block--step"></span>
-    </div>
+    <figure class="approach-art">
+      <img src="assets/kairos-play-scene.png" alt="Illustration of two children working together to build a colourful block tower" width="700" height="467" loading="lazy" decoding="async">
+      <span class="play-spark play-spark--one lucide-icon" data-icon="sparkles" aria-hidden="true"></span>
+      <span class="play-spark play-spark--two lucide-icon" data-icon="sparkles" aria-hidden="true"></span>
+    </figure>
     <div>
       <h2 id="approach-title">Learning through play</h2>
       <p>Children get to try things, follow their curiosity and learn alongside each other. We keep in touch with parents and work with families to support each child.</p>
+      <button class="button play-replay" type="button" hidden>Replay illustration</button>
     </div>
   </section>
   <section class="care-highlights" id="everyday" aria-labelledby="everyday-title">
