@@ -390,13 +390,10 @@ html:has(.meadow-intro[open]) { overflow: hidden; }
 
 .approach-art { position: relative; width: min(100%, 445px); margin-inline: auto; }
 .approach-art img { display: block; width: 100%; height: auto; }
-.play-replay { margin-top: 20px; background: var(--yellow); }
-.play-replay[hidden] { display: none; }
 .play-spark { position: absolute; opacity: 0; color: #9b5520; }
 .play-spark--one { left: 32%; top: 12%; font-size: clamp(25px, 5vw, 53px); }
 .play-spark--two { right: 27%; top: 19%; font-size: clamp(19px, 4vw, 37px); color: var(--green); }
 @media (max-width: 600px) { .approach-art { width: min(100%, 320px); } }
-@media (prefers-reduced-motion: reduce) { .play-replay { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .approach-art.has-arrived img { animation: play-lift 1250ms var(--ease) both; }
   .approach-art.has-arrived .play-spark { animation: play-spark 820ms var(--ease) 410ms both; }
