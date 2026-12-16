@@ -34,10 +34,20 @@ function decorate() {
     <div class="sleigh-track" aria-hidden="true">
       <img src="assets/santa-sleigh.png" alt="">
     </div>`);
-  for (const id of ['gallery-title', 'families-title', 'visit-title']) {
+  for (const id of ['gallery-title', 'families-title']) {
     document.getElementById(id).insertAdjacentHTML('beforeend', holly);
   }
-  const contact = document.querySelector('#visit a.button').href;
+  const panel = document.querySelector('#visit .visit-panel');
+  const visitButton = panel.querySelector('a.button');
+  const contact = visitButton.href;
+  panel.innerHTML = `
+    <div>
+      <h2 id="visit-title">Come visit Kairos <span>this Christmas</span></h2>
+      <p>Bring your little one to meet us in Gowon Estate, Egbeda, Lagos. Message us on WhatsApp to choose a time.</p>
+    </div>
+    <img src="assets/christmas-visit.webp" fetchpriority="low" width="720" height="720"
+      alt="Two children waving from a doorway trimmed with Christmas lights and a red bow">`;
+  panel.firstElementChild.append(visitButton);
   document.querySelector('#gallery').insertAdjacentHTML('beforebegin', `
     <section class="holiday-care" aria-labelledby="holiday-title">
       <div class="wrap">

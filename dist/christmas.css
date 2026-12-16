@@ -37,8 +37,37 @@
  background:url(assets/christmas-hat.png) center/contain no-repeat;
 }
 .festive .footer { position:relative; padding-top:max(65px,6vw) }
-.festive :is(#gallery-title,#families-title,#visit-title) svg {
+.festive :is(#gallery-title,#families-title) svg {
  width:.95em; margin-left:.15em; transform:scaleX(-1); vertical-align:middle;
+}
+
+.festive .visit-panel {
+ position:relative;
+ grid-template-columns:1.18fr 1fr;
+ gap:4%;
+ padding:clamp(40px,4vw,56px) 6%;
+ background:radial-gradient(ellipse at 78% 53%,#cc3940,transparent 55%),#a01530;
+ color:var(--paper);
+}
+.festive .visit-panel::before {
+ content:""; position:absolute; inset:12px; border:2px dashed #ffd88499;
+ border-radius:19px; pointer-events:none;
+}
+.festive #visit-title { font-size:clamp(36px,4.6vw,64px); text-wrap:balance }
+.festive #visit-title span { display:block; color:#ffda78 }
+.festive .visit-panel img { width:100%; height:auto }
+.festive .visit-panel p { max-width:39ch; margin-block:20px 6px }
+.festive .visit-panel .button { background:var(--yellow); color:var(--ink) }
+.festive .visit-panel .button:hover { background:var(--paper) }
+.festive .visit-panel .button:focus-visible { outline-color:white }
+@media (max-width:740px) {
+ .festive .visit-panel {
+   grid-template-columns:1fr; gap:24px; text-align:center;
+   padding:32px 26px 42px; justify-items:center;
+ }
+ .festive .visit-panel img { grid-row:1; width:min(85%,280px) }
+ .festive #visit-title { font-size:clamp(29px,7.6vw,42px) }
+ .festive .visit-panel p { margin-inline:auto; font-size:1rem }
 }
 .festive .families {
  background-image:radial-gradient(circle,#fff9 1.5px, transparent 2px),
