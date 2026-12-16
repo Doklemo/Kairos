@@ -68,72 +68,88 @@ function decorate() {
   }
 }
 
-// Schedule a few beats ahead so the first note can play immediately.
+// Each character is a beat subdivision. Lowercase is the upper octave,
+// "-" sustains, "." rests and L is low B. Each bar has one accompaniment chord.
 function carols(ctx) {
-  // Lowercase notes are one octave above uppercase. Dashes hold a note.
-  const jingle = [
-    'EEE-EEE-','EGCDE---','FFFFFEEE','EDDED-G-',
-    'EEE-EEE-','EGCDE---','FFFFFEEE','GGFDC---'
-  ].join('');
-  const wish = 'G' + 'c-cdcB' + 'A-AA-A' + 'd-dedc' + 'B-GG-G' +
-    'e-efed' + 'c-A-GG' + 'A-d-B-' + 'c---G-' +
-    'c-cc--' + 'B-BB--' + 'c-B-A-' + 'G---G-' +
-    'e-efed' + 'c-A-GG' + 'A-d-B-' + 'c-----';
+  const deckVerse = 'G--FE-D- C-D-E-C- DEFG E--D C-L-C---';
   const songs = [
-    [jingle, .325, 4, 'C C C C F C G G C C C C F C G C'],
-    [wish, .265, 6, 'C F D G E A F C C G F G E A G C']
+    ['Jingle Bells', .32, 4, 'C C C C F C G G C C C C F C G C',
+      'EEE- EEE- EGC D E--- FFFF FEEE EDDE D-G- EEE- EEE- EGCD E--- FFFF FEEE GGFD C---'],
+    ['Deck the Halls', .18, 8, 'C C F C C C F C G C D G C C F C',
+      deckVerse + deckVerse + 'D--EF-D- E--FG-D- EFGAB-c- B-A-G--- G--FE-D- C-D-E-C- A-AG FEDC G-L-C---'],
+    ['Silent Night', .34, 6, 'C C C C G G C C F F C C F F C C G G C C C G C C',
+      'G--AG- E----- G--AG- E----- d---d- B----- c---c- G----- ' +
+      'A---A- c--BA- G--AG- E----- A---A- c--BA- G--AG- E----- ' +
+      'd---d- f--dB- c----- e----- c-G-E- G--FD- C----- ------'],
+    ['We Wish You a Merry Christmas', .26, 6, 'C F D G E A F C C G F G E A G C',
+      'c-cdcB A-AA-A d-dedc B-GG-G e-efed c-A-GG A-d-B- c---G- ' +
+      'c-cc-- B-BB-- c-B-A- G---G- e-efed c-A-GG A-d-B- c-----', 'G'],
+    ['Joy to the World', .19, 8, 'C G C C G C C G C C G G C C F C',
+      'c---B--A G-----FE D---C--- G---A--- A---B--- B---c--- c-cBA-G- GFE-c-cB ' +
+      'A-G-GFE- EEEE E-FG FFFF F-GA G---F--E D---D--D D---D--E F---E--D C-------']
   ];
-  const duration = songs.reduce((sum,[notes,beat]) => sum + notes.length*beat + 2.5, 0);
-  const score = [];
-  const pitches = {C:60,D:62,E:64,F:65,G:67,A:69,B:71};
-  function strike(note, start, volume, bass = false) {
-    score.push({note, start, volume, bass});
-  }
-  function play({note, volume, bass}, start) {
-    const midi = pitches[note.toUpperCase()] + (note === note.toLowerCase() ? 12 : 0) - (bass ? 12 : 0);
-    const hz = 440 * 2 ** ((midi-69)/12);
-    for (const [multiple,level,tail] of [[1,1,1.55],[2,.23,.8],[3.01,.08,.42]]) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.frequency.value = hz*multiple;
-      gain.gain.setValueAtTime(0,start);
-      gain.gain.linearRampToValueAtTime(volume*level,start+.018);
-      gain.gain.exponentialRampToValueAtTime(.00001,start+tail);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start+tail);
+
+  // Bake each distinct pitch once. Playback uses a single buffer source,
+  // independent of UI animation, timer throttling and scrolling.
+  const rate = 24000;
+  const tail = 2;
+  const pitches = { L:59, C:60, D:62, E:64, F:65, G:67, A:69, B:71 };
+  const fifth = { C:'G', F:'c', G:'d', D:'A', E:'B', A:'e' };
+  const samples = new Map();
+  function tone(midi) {
+    if (samples.has(midi)) return samples.get(midi);
+    const step = 2 * Math.PI * 440 * 2 ** ((midi - 69) / 12) / rate;
+    const wave = new Float32Array(rate * tail);
+    // Rotate a unit vector by one sample, then derive the upper harmonics
+    // from the fundamental. Avoid millions of trig calls on mobile.
+    const sinStep = Math.sin(step), cosStep = Math.cos(step);
+    const decay1 = Math.exp(-3.6 / rate), decay2 = Math.exp(-6 / rate), decay3 = Math.exp(-9 / rate);
+    let sine = 0, cosine = 1, first = 1, second = .14, third = .035;
+    for (let i = 0; i < wave.length; i++) {
+      const rise = Math.min(1, i / (.03 * rate));
+      const attack = rise * rise * (3 - 2 * rise);
+      const release = Math.min(1, (wave.length - 1 - i) / (.12 * rate));
+      wave[i] = attack * release * release * sine *
+        (first + second * 2 * cosine + third * (3 - 4 * sine * sine));
+      const next = sine * cosStep + cosine * sinStep;
+      cosine = cosine * cosStep - sine * sinStep;
+      sine = next;
+      first *= decay1;
+      second *= decay2;
+      third *= decay3;
     }
+    samples.set(midi, wave);
+    return wave;
+  }
+
+  const tracks = songs.map(([name, beat, bar, chords, melody, pickup = '']) => {
+    const notes = (pickup + melody).replaceAll(' ', '');
+    return { name, beat, bar, chords: chords.split(' '), notes, pickup: pickup.length,
+      duration: notes.length * beat + tail + .4 };
+  });
+  const length = tracks.reduce((total, track) => total + track.duration, .1);
+  const buffer = ctx.createBuffer(1, Math.ceil(length * rate), rate);
+  const output = buffer.getChannelData(0);
+  function mix(note, time, volume, transpose = 0) {
+    const pitch = pitches[note.toUpperCase()] + (note === note.toLowerCase() ? 12 : 0);
+    const wave = tone(pitch + transpose);
+    const start = Math.round(time * rate);
+    for (let i = 0; i < wave.length; i++) output[start + i] += volume * wave[i];
   }
   let offset = .05;
-  for (const [notes,beat,bar,chords] of songs) {
-    [...notes].forEach((note,i) => {
-      if (note !== '-') strike(note,offset+i*beat,.085);
+  for (const { beat, bar, chords, notes, pickup, duration } of tracks) {
+    [...notes].forEach((note, i) => {
+      if (note !== '-' && note !== '.') mix(note, offset + i * beat, .095);
     });
-    chords.split(' ').forEach((root,i) => {
-      const t = offset + (i*bar + (bar === 6 ? 1 : 0))*beat;
-      strike(root,t,.048,true);
-      strike({C:'G',F:'c',G:'d',D:'A',E:'B',A:'e'}[root],t+2*beat,.032,true);
+    chords.forEach((root, i) => {
+      const t = offset + (i * bar + pickup) * beat;
+      mix(root, t, .043, -12);
+      mix(fifth[root], t + beat * bar / 2, .026, -12);
     });
-    offset += notes.length*beat + 2.5;
+    offset += duration;
   }
-  score.sort((a,b) => a.start - b.start);
-  let index = 0;
-  let origin = ctx.currentTime;
-  function schedule() {
-    const now = ctx.currentTime;
-    while (origin + score[index].start < now + 3) {
-      const time = origin + score[index].start;
-      if (time >= now) play(score[index], time);
-      if (++index === score.length) {
-        index = 0;
-        origin += duration;
-      }
-    }
-  }
-  schedule();
-  setInterval(schedule, 750);
+  return buffer;
 }
-
 function addMusic() {
   if (!window.AudioContext) return;
   const button = document.createElement('button');
@@ -141,7 +157,7 @@ function addMusic() {
   button.type = 'button';
   document.body.append(button);
   const gestures = new AbortController();
-  let audio;
+  let audio, master, pauseTimer;
   function syncPlayback() {
     const playing = audio?.state === 'running';
     if (playing) gestures.abort();
@@ -158,8 +174,16 @@ function addMusic() {
       if (!audio) {
         audio = new AudioContext();
         audio.onstatechange = syncPlayback;
-        carols(audio);
+        const player = audio.createBufferSource();
+        player.buffer = carols(audio);
+        player.loop = true;
+        master = audio.createGain();
+        master.gain.value = 0;
+        player.connect(master).connect(audio.destination);
+        player.start();
       }
+      clearTimeout(pauseTimer);
+      master.gain.setTargetAtTime(1, audio.currentTime, .012);
       if (audio.state !== 'running') audio.resume().catch(syncPlayback);
     } finally {
       syncPlayback();
@@ -175,7 +199,8 @@ function addMusic() {
   button.onclick = () => {
     if (audio?.state === 'running') {
       gestures.abort();
-      audio.suspend().then(syncPlayback);
+      master.gain.setTargetAtTime(0, audio.currentTime, .01);
+      pauseTimer = setTimeout(() => audio.suspend().then(syncPlayback), 90);
     } else {
       start();
     }
