@@ -1,6 +1,4 @@
-const now = Date.now();
-if (now >= Date.parse('2026-12-01T00:00:00+01:00') &&
-    now < Date.parse('2027-01-07T00:00:00+01:00')) {
+if (document.documentElement.hasAttribute('data-christmas')) {
   decorate();
   addMusic();
 }

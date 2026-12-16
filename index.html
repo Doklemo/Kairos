@@ -43,7 +43,26 @@
 </script>
 <title>Crèche &amp; After-School Care in Egbeda, Lagos | Kairos</title>
 <link rel="icon" href="assets/kairos-favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/kairos-meadow.jpg" media="(prefers-reduced-motion: no-preference)">
+<script>
+  // Choose the door artwork before the page scripts load.
+  {
+    const now = Date.now();
+    const festive = now >= Date.parse('2026-12-01T00:00:00+01:00') &&
+      now < Date.parse('2027-01-07T00:00:00+01:00');
+    document.documentElement.toggleAttribute('data-christmas', festive);
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const preload = document.createElement('link');
+      preload.id = 'entrance-art';
+      preload.rel = 'preload';
+      preload.as = 'image';
+      const portrait = matchMedia('(max-aspect-ratio: 4/5)').matches;
+      preload.href = festive
+        ? (portrait ? 'assets/christmas-meadow-mobile.jpg' : 'assets/christmas-meadow.jpg')
+        : 'assets/kairos-meadow.jpg';
+      document.head.append(preload);
+    }
+  }
+</script>
 <link rel="preload" as="image" href="assets/kairos-footer-children-small.png" fetchpriority="low">
 <link rel="stylesheet" href="site.css?v=play-art">
 <link rel="stylesheet" href="christmas.css">

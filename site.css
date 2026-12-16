@@ -296,7 +296,7 @@ h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
   position: absolute;
   inset-block: 0;
   width: 200%;
-  background: #8dbd60 url("assets/kairos-meadow.jpg") center / cover no-repeat;
+  background: #8dbd60 var(--door-art) center / cover no-repeat;
 }
 .meadow-door--left, .meadow-door--left::before { left: 0; }
 .meadow-door--right, .meadow-door--right::before { right: 0; }

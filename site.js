@@ -118,7 +118,8 @@ if (intro && typeof intro.showModal === 'function' && !motion.matches && !locati
   });
 
   // An unavailable or slow illustration should never trap visitors at the entrance.
-  meadow.src = 'assets/kairos-meadow.jpg';
+  meadow.src = document.getElementById('entrance-art')?.href || 'assets/kairos-meadow.jpg';
+  intro.style.setProperty('--door-art', `url("${meadow.src}")`);
   intro.showModal();
   startTimer = setTimeout(finishIntro, 1200);
   meadow.decode().then(() => {
