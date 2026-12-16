@@ -1,0 +1,91 @@
+.festive .hero { padding-top: clamp(58px, 5vw, 80px); }
+.garland { position:absolute; width:100%; height:54px; top:0; left:0; pointer-events:none }
+.baubles { position:absolute; width:23%; top:0; left:0; pointer-events:none }
+.baubles.right { left:auto; right:0; transform:scaleX(-1) }
+.greeting { display:flex; justify-content:center; align-items:center; gap:10px; color:#ffe39a; font-size:clamp(16px,1.65vw,24px); font-weight:900; margin-bottom:12px }
+.greeting svg { width:34px }
+.greeting svg:last-child { transform:scaleX(-1) }
+.carols {
+ position:fixed; bottom:calc(16px + env(safe-area-inset-bottom)); right:16px; z-index:5;
+ display:grid; place-items:center; padding:0; width:48px; height:48px;
+ background:#a41632; color:#fffdf6; border:2px solid #ffe5aa; border-radius:32px;
+ box-shadow:0 4px 16px #10291c35; font-size:14px; font-weight:800; cursor:pointer;
+ transition:transform .2s var(--ease);
+}
+.carols:focus-visible { outline:3px solid #ffbe35; outline-offset:3px }
+.carols:active { transform:scale(.95) }
+.carols svg { width:22px; pointer-events:none }
+.festive footer { padding-bottom:80px }
+@media (hover:hover) { .carols:hover { transform:translateY(-3px) } }
+@media (max-width:800px) {
+ .baubles { display:none }
+ .garland { height:40px }
+ .festive .hero { padding-top:48px }
+ .carols { right:10px }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .bulb { animation: glow 2s ease-in-out infinite alternate; filter:drop-shadow(0 0 5px currentColor) }
+ .bulb:nth-child(even) { animation-delay:-2s }
+ .pendant { transform-box:fill-box; transform-origin:top; animation:sway 3s ease-in-out infinite alternate }
+ .pendant:nth-child(even) { animation-delay:-3s }
+}
+@keyframes glow { to { opacity:.52 } }
+@keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
+.festive .brand { position:relative }
+.festive .brand::before {
+ content:""; position:absolute; width:33px; height:22px; left:-5px; top:-10px; transform:rotate(-15deg);
+ background:url(assets/christmas-hat.png) center/contain no-repeat;
+}
+.festive .footer { position:relative; padding-top:max(65px,6vw) }
+.festive :is(#gallery-title,#families-title,#visit-title) svg {
+ width:.95em; margin-left:.15em; transform:scaleX(-1); vertical-align:middle;
+}
+.festive .families {
+ background-image:radial-gradient(circle,#fff9 1.5px, transparent 2px),
+ radial-gradient(circle,#fff8 2px, transparent 2.5px);
+ background-size:49px 53px,79px 71px;
+}
+.sleigh-track {
+ position:relative; overflow:hidden; height:clamp(134px,15vw,200px);
+ background:linear-gradient(var(--paper),#d2ede5 93%,var(--paper));
+}
+.sleigh-track::after {
+ content:""; position:absolute; inset:auto 0 0; height:55%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='100' viewBox='0 0 320 100'%3E%3Cpath fill='%2386bfaa' d='M22 88L57 14L92 88M210 88L232 38L254 88'/%3E%3Cpath fill='%232b8266' d='M63 92L89 38L115 92M255 91L293 5L330 91'/%3E%3Cpath fill='white' d='M45 39L57 14L69 39L58 34M281 32L293 5L305 32L294 28'/%3E%3Cpath fill='%23fff8e9' d='M0 79Q61 65 148 80T320 79V100H0Z'/%3E%3C/svg%3E") center bottom/auto 100% repeat-x;
+}
+.sleigh-track img {
+ position:absolute; width:clamp(222px,27vw,368px); top:8%; left:50%;
+ transform:translateX(-50%); z-index:1;
+}
+.festive .care { padding-top:36px }
+@media (prefers-reduced-motion:no-preference) {
+ .sleigh-track img { left:0; animation:deliver 15s linear -4s infinite, float-sleigh 3s ease-in-out infinite alternate }
+ @keyframes deliver { from { transform:translateX(-100%) } to { transform:translateX(100vw) } }
+ @keyframes float-sleigh { from { translate:0 0 } to { translate:0 15px } }
+}
+@media(max-width:600px) { .sleigh-track img { animation-duration:9s,2s } }
+
+.holiday-care {
+ background:#0d5a46;
+ color:var(--paper);
+}
+.holiday-care .wrap {
+ display:grid;
+ grid-template-columns: 2fr 3fr;
+ align-items:center;
+ gap:clamp(30px,6vw,90px);
+ max-width:1050px;
+ padding-block:clamp(42px,5vw,76px);
+}
+.holiday-care img { width:100%; height:auto }
+.holiday-care h2 { font-size:clamp(36px,4.6vw,64px); max-width:16ch }
+.holiday-care p { max-width:44ch; margin:20px 0 24px }
+.holiday-care .button { background:var(--yellow); color:var(--ink) }
+.holiday-care .button:hover { background:var(--paper) }
+.holiday-care .button:focus-visible { outline-color:white }
+@media (max-width:700px) {
+ .holiday-care .wrap { grid-template-columns:1fr; justify-items:center; text-align:center }
+ .holiday-care img { width:min(72%,265px) }
+ .holiday-care h2 { margin:auto }
+ .holiday-care p { margin-inline:auto }
+}
